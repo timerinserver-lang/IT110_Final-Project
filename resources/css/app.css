@@ -1,0 +1,391 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --font-serif:
+        'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Light mode fallback — warm alabaster, deep forest ink, WCAG-safe antique gold */
+:root {
+    --background: #f7f5ef;
+    --foreground: #0c1d16;
+    --card: #ffffff;
+    --card-foreground: #0c1d16;
+    --popover: #ffffff;
+    --popover-foreground: #0c1d16;
+    --primary: #7a5a22;
+    --primary-foreground: #f7f5ef;
+    --secondary: #ede9de;
+    --secondary-foreground: #0c1d16;
+    --muted: #ebe6da;
+    --muted-foreground: #46524b;
+    --accent: #e5dfd0;
+    --accent-foreground: #0c1d16;
+    --destructive: #991b1b;
+    --destructive-foreground: #fef2f2;
+    --border: rgba(122, 90, 34, 0.25);
+    --input: rgba(122, 90, 34, 0.35);
+    --ring: #7a5a22;
+    --chart-1: #7a5a22;
+    --chart-2: #1c5a41;
+    --chart-3: #3b4b43;
+    --chart-4: #a88446;
+    --chart-5: #0c1d16;
+    --radius: 0.625rem;
+    --sidebar: #efece3;
+    --sidebar-foreground: #0c1d16;
+    --sidebar-primary: #7a5a22;
+    --sidebar-primary-foreground: #f7f5ef;
+    --sidebar-accent: #e4dfd2;
+    --sidebar-accent-foreground: #0c1d16;
+    --sidebar-border: rgba(122, 90, 34, 0.22);
+    --sidebar-ring: #7a5a22;
+}
+
+/* Default luxury theme — Deep Obsidian, Velvet Emerald & Champagne Gold (WCAG 2.0 AA/AAA verified) */
+.dark {
+    --background: #060a08;
+    --foreground: #efece6;
+    --card: #0c1d16;
+    --card-foreground: #efece6;
+    --popover: #0c1d16;
+    --popover-foreground: #efece6;
+    --primary: #d8ba7f;
+    --primary-foreground: #060a08;
+    --secondary: #10281e;
+    --secondary-foreground: #efece6;
+    --muted: #10241b;
+    --muted-foreground: #b8bdb5;
+    --accent: #143225;
+    --accent-foreground: #f2e1b9;
+    --destructive: #fca5a5;
+    --destructive-foreground: #2a0d10;
+    --border: rgba(216, 186, 127, 0.22);
+    --input: rgba(216, 186, 127, 0.26);
+    --ring: #e5c78b;
+    --chart-1: #d8ba7f;
+    --chart-2: #2f7d5b;
+    --chart-3: #b8bdb5;
+    --chart-4: #a88446;
+    --chart-5: #143225;
+    --sidebar: #08120e;
+    --sidebar-foreground: #efece6;
+    --sidebar-primary: #d8ba7f;
+    --sidebar-primary-foreground: #060a08;
+    --sidebar-accent: #10281e;
+    --sidebar-accent-foreground: #f2e1b9;
+    --sidebar-border: rgba(216, 186, 127, 0.2);
+    --sidebar-ring: #e5c78b;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+}
+
+/* Editorial luxury visual treatments matching reference palette */
+.gold-gradient-text {
+    color: #d8ba7f;
+    background: linear-gradient(
+        180deg,
+        #f4e6c3 0%,
+        #d8ba7f 52%,
+        #b08b49 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.velvet-hero-bg {
+    background-color: #060a08;
+    background-image:
+        radial-gradient(
+            ellipse 55% 75% at 50% 35%,
+            rgba(22, 74, 52, 0.42) 0%,
+            rgba(9, 28, 20, 0.28) 48%,
+            rgba(6, 10, 8, 0.96) 100%
+        ),
+        linear-gradient(
+            110deg,
+            rgba(6, 10, 8, 0.95) 0%,
+            rgba(18, 62, 44, 0.35) 18%,
+            rgba(6, 10, 8, 0.92) 32%,
+            rgba(12, 42, 30, 0.25) 50%,
+            rgba(24, 78, 56, 0.38) 72%,
+            rgba(6, 10, 8, 0.94) 88%,
+            rgba(6, 10, 8, 0.98) 100%
+        );
+}
+
+.velvet-band-bg {
+    background: linear-gradient(
+        135deg,
+        #08150f 0%,
+        #0f281d 48%,
+        #07120d 100%
+    );
+}
+
+@keyframes slow-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-slow-spin {
+    animation: slow-spin 28s linear infinite;
+}
+
+@keyframes tech-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-tech-marquee {
+    display: flex;
+    width: max-content;
+    animation: tech-marquee 34s linear infinite;
+    will-change: transform;
+}
+
+.tech-marquee-container:hover .animate-tech-marquee,
+.tech-marquee-container:focus-within .animate-tech-marquee,
+.tech-marquee-paused .animate-tech-marquee {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animate-slow-spin {
+        animation: none;
+    }
+
+    .animate-tech-marquee {
+        animation: none;
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tech-marquee-duplicate {
+        display: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* FormKit theme polish matching Obsidian / Velvet Emerald / Champagne Gold */
+:root {
+    --fk-max-width-input: 100%;
+    --fk-font-family: var(--font-sans);
+    --fk-border-radius: 0.5rem;
+    --fk-border: 1px solid rgba(122, 90, 34, 0.35);
+    --fk-border-box-shadow: none;
+    --fk-border-box-shadow-focus: 0 0 0 2px rgba(122, 90, 34, 0.35);
+    --fk-color-input: #0c1d16;
+    --fk-color-label: #0c1d16;
+    --fk-color-help: #46524b;
+    --fk-color-primary: #7a5a22;
+    --fk-bg-input: #ffffff;
+    --fk-bg-submit: #7a5a22;
+    --fk-bg-submit-hover: #624719;
+    --fk-color-submit: #f7f5ef;
+    --fk-font-weight-label: 500;
+}
+
+.dark {
+    --fk-border: 1px solid rgba(216, 186, 127, 0.28);
+    --fk-border-box-shadow: none;
+    --fk-border-box-shadow-focus: 0 0 0 2px #e5c78b;
+    --fk-color-input: #efece6;
+    --fk-color-label: #f2e1b9;
+    --fk-color-help: #b8bdb5;
+    --fk-color-placeholder: rgba(184, 189, 181, 0.72);
+    --fk-color-primary: #d8ba7f;
+    --fk-color-danger: #fca5a5;
+    --fk-bg-input: #08130e;
+    --fk-bg-submit: #d8ba7f;
+    --fk-bg-submit-hover: #e5c78b;
+    --fk-color-submit: #060a08;
+    --fk-font-weight-label: 500;
+}
+
+.formkit-form .formkit-outer,
+.formkit-form .formkit-wrapper {
+    max-width: 100%;
+}
+
+.formkit-form .formkit-outer {
+    margin-bottom: 1.125rem;
+}
+
+.formkit-form .formkit-label {
+    letter-spacing: 0.04em;
+    font-size: 0.8125rem;
+    margin-bottom: 0.375rem;
+}
+
+.formkit-form .formkit-inner {
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.formkit-form .formkit-input:focus {
+    outline: none;
+}
+
+.dark .formkit-form .formkit-label,
+.dark .formkit-outer .formkit-label {
+    color: #f2e1b9;
+}
+
+.dark .formkit-form .formkit-input,
+.dark .formkit-outer .formkit-input {
+    color: #ffffff;
+    background-color: #08130e;
+    border-color: rgba(216, 186, 127, 0.28);
+}
+
+.dark .formkit-form .formkit-input::placeholder,
+.dark .formkit-outer .formkit-input::placeholder {
+    color: rgba(255, 255, 255, 0.78);
+    opacity: 1;
+}
+
+.dark .formkit-form .formkit-input:focus {
+    outline: none;
+}
+
+.dark .formkit-form .formkit-inner:focus-within {
+    border-color: #d8ba7f;
+    box-shadow: 0 0 0 2px #e5c78b;
+}
+
+.dark .formkit-form .formkit-message {
+    color: #fca5a5;
+    background-color: rgba(42, 13, 16, 0.7);
+    border-left: 2px solid #fca5a5;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0 0.25rem 0.25rem 0;
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+}
+
+.dark .formkit-form [data-type='submit'] .formkit-input,
+.dark .formkit-form .formkit-input[type='submit'],
+.dark .formkit-form button[type='submit'] {
+    background-color: #d8ba7f;
+    color: #060a08;
+    border-color: #d8ba7f;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.dark .formkit-form [data-type='submit'] .formkit-input:hover,
+.dark .formkit-form .formkit-input[type='submit']:hover,
+.dark .formkit-form button[type='submit']:hover {
+    background-color: #e5c78b;
+    border-color: #e5c78b;
+}
+
+.dark .formkit-form select.formkit-input option {
+    background-color: #0c1d16;
+    color: #efece6;
+}
+
+.formkit-form .formkit-actions {
+    margin-top: 1.25rem;
+}
