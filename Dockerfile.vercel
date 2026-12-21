@@ -1,0 +1,71 @@
+FROM php:8.4-apache
+
+# Install system libraries and PHP extensions required for Laravel + PostgreSQL
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        curl \
+        git \
+        gnupg \
+        libpq-dev \
+        libzip-dev \
+        unzip \
+    && docker-php-ext-install -j"$(nproc)" \
+        bcmath \
+        opcache \
+        pdo_pgsql \
+        pgsql \
+        zip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Enable Apache modules and serve Laravel's public directory
+RUN a2enmod rewrite headers \
+    && printf '<VirtualHost *:80>\n\
+    DocumentRoot /var/www/html/public\n\
+    <Directory /var/www/html/public>\n\
+        Options -Indexes +FollowSymLinks\n\
+        AllowOverride All\n\
+        Require all granted\n\
+    </Directory>\n\
+    ErrorLog /dev/stderr\n\
+    CustomLog /dev/stdout combined\n\
+</VirtualHost>\n' > /etc/apache2/sites-available/000-default.conf
+
+# Install Composer 2
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Install Node.js 22 LTS for Vite / Vue 3 / Wayfinder asset build
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /var/www/html
+
+# Install production PHP dependencies first (cached layer)
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --prefer-dist --no-scripts --no-autoloader
+
+# Install frontend build dependencies (cached layer)
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+# Copy application source
+COPY . .
+
+# Generate optimized autoloader, discover packages, and build Vite + Wayfinder assets
+RUN composer dump-autoload --optimize --no-dev \
+    && php artisan package:discover --ansi \
+    && APP_ENV=production APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= npm run build \
+    && rm -rf node_modules /root/.npm
+
+# Configure startup script (strip CRLF in case committed from Windows)
+COPY docker/start.sh /usr/local/bin/start.sh
+RUN sed -i 's/\r$//' /usr/local/bin/start.sh \
+    && chmod +x /usr/local/bin/start.sh \
+    && mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+# Production PHP defaults
+RUN printf 'expose_php=Off\nopcache.enable=1\nopcache.validate_timestamps=0\nopcache.memory_consumption=128\n' > /usr/local/etc/php/conf.d/production.ini
+
+EXPOSE 80
+
+CMD ["/usr/local/bin/start.sh"]
