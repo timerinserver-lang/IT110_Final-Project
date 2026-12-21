@@ -78,7 +78,7 @@ With Laravel Herd linked, open **`http://it110-final-project.test`** in your bro
 
 ## Hosted URL
 
-- *(Optional Bonus: add deployed URL here if hosted online)*
+- **Live Production App:** https://it110-final-project.vercel.app
 
 ## Running Automated Tests & Checks
 
